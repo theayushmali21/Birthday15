@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>A Secret Birthday World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="shell">
+        <section class="card">
+            <span class="icon">🎁</span>
+            <div class="kicker">A tiny surprise is waiting</div>
+            <h1>A Secret<br><em>Birthday World</em></h1>
+            <p>Some days are special. Some people make every day special.<br>This little corner of the universe is made
+                just for you.</p>
+            <div class="emoji-row">✦ 🌷 ✦</div>
+
+            <div id="gate">
+                <label class="kicker" for="dob">First, tell me your birthday</label>
+                <input type="date" id="dob">
+                <div class="err" id="err"></div>
+                <button class="btn" type="button" id="go">OPEN YOUR SURPRISE →</button>
+            </div>
+            <script>
+                function check() {
+                    var d = document.getElementById("dob").value.replace(/\D/g, ""),
+                        err = document.getElementById("err"),
+                        box = document.getElementById("dob");
+                    if (!d) { err.textContent = "Please enter your birthday to open the surprise 💌"; return }
+                    if (d === "20051215" || d === "15122005") { window.location.href = "birthday.html" }
+                    else {
+                        err.textContent = "Hmm, that's not the right birthday 🙈 Try again!";
+                        box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+                    }
+                }
+                document.getElementById("go").onclick = check;
+                document.getElementById("dob").onkeydown = function (e) { if (e.key === "Enter") check() };
+            </script>
+
+            <div class="progress"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </section>
+    </main>
+</body>
+
+</html>

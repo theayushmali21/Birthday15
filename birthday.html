@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>A Letter For You</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .photo-box{margin:28px auto 8px;width:min(300px,86%);background:#fff;padding:10px 10px 14px;border-radius:12px;box-shadow:0 12px 30px rgba(52,43,67,.22);transform:rotate(-2deg)}
+        .photo-box img{display:block;width:100%;height:auto;border-radius:6px}
+        .photo-box .cap{margin-top:10px;font-size:14px;color:#8a6a86;text-align:center}
+    </style>
+</head>
+
+<body>
+    <div class="navline">
+    </div>
+    <main class="shell">
+        <section class="card"><span class="icon">💌</span>
+            <div class="kicker">A few words, with lots of love</div> <br>
+            <h3>Dear Chudelll 👻😁</h3>
+
+            <h1>Happy Birthday,<br><em>Venyaa!</em></h1>
+
+            <div class="cake" id="cake" style="cursor:default">
+                <div class="candle" style="left:62px">
+                    <div class="flame"></div>
+                </div>
+                <div class="candle" style="left:95px">
+                    <div class="flame"></div>
+                </div>
+                <div class="candle" style="left:128px">
+                    <div class="flame"></div>
+                </div>
+                <div class="tier top"></div>
+                <div class="tier bottom"></div>
+                <div class="plate"></div>
+            </div>
+
+            <p style="margin-top:30px">Happy Birthday Sister and also Bestfriend ❤️ !</p><br>
+            <p>May God fulfill all your wishes, dreams and may you go very far in life. 💫</p><br>
+            <div class="photo-box">
+                <img src="C:\Users\AYUSH\OneDrive\Desktop\Chudel\8.jpeg" alt="Our photo">
+                <div class="cap"><h3>Us 💓♾️</h3></div>
+            </div>
+
+            <a class="btn" href="letter.html">LETTER FOR YOU →</a><a class="btn secondary" href="birthday.html">← BACK</a>
+            <div class="progress"><i></i><i class="active"></i><i></i><i></i><i></i><i></i><i></i></div>
+        </section>
+    </main>
+
+    <audio id="audio" src="song.mp3" loop preload="auto"></audio>
+    <script>
+        // Play / pause your song (repeats until you stop it)
+        var audio = document.getElementById("audio");
+        var btn = document.getElementById("song");
+        btn.onclick = function () {
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = "⏸ STOP THE SONG";
+            } else {
+                audio.pause();
+                btn.textContent = "🎵 PLAY THE SONG";
+            }
+        };
+    </script>
+</body>
+
+</html>

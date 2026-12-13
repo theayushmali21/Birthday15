@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Make a Wish</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cake2 {
+            position: relative;
+            width: 220px;
+            height: 250px;
+            margin: 30px auto 10px
+        }
+
+        .cake2 .plate {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(#f2d49a, #d9b469)
+        }
+
+        .cake2 .t {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 12px 12px 8px 8px
+        }
+
+        .cake2 .t:before {
+            content: "";
+            position: absolute;
+            top: -6px;
+            left: 0;
+            right: 0;
+            height: 18px;
+            background: var(--ic);
+            border-radius: 12px
+        }
+
+        .cake2 .t:after {
+            content: "";
+            position: absolute;
+            top: 8px;
+            left: 0;
+            right: 0;
+            height: 26px;
+            background: radial-gradient(circle at 12px 0, var(--ic) 9px, transparent 10px) repeat-x;
+            background-size: 24px 26px
+        }
+
+        .cake2 .b {
+            bottom: 12px;
+            width: 210px;
+            height: 74px;
+            background: #6a4033;
+            --ic: #4a2a21
+        }
+
+        .cake2 .m {
+            bottom: 86px;
+            width: 158px;
+            height: 58px;
+            background: #f4a6c0;
+            --ic: #fff
+        }
+
+        .cake2 .u {
+            bottom: 144px;
+            width: 108px;
+            height: 46px;
+            background: #fff1d6;
+            --ic: #f4a6c0
+        }
+
+        .cake2 .berry {
+            position: absolute;
+            font-size: 22px;
+            z-index: 3
+        }
+
+        .cake2 .candle {
+            position: absolute;
+            bottom: 190px;
+            width: 9px;
+            height: 34px;
+            background: repeating-linear-gradient(135deg, #fff 0 5px, #ef7fa6 5px 10px);
+            border-radius: 3px;
+            z-index: 4;
+            cursor: pointer
+        }
+
+        /* bigger invisible tap area so the flame is easy to tap on a phone */
+        .cake2 .candle:before {
+            content: "";
+            position: absolute;
+            left: -16px;
+            right: -16px;
+            top: -40px;
+            bottom: 0
+        }
+
+        .cake2 .flame {
+            position: absolute;
+            top: -21px;
+            left: -3px;
+            width: 15px;
+            height: 21px;
+            background: radial-gradient(#fff 15%, #ffb347 60%, #ff7a45);
+            border-radius: 50% 50% 50% 50%/65% 65% 35% 35%;
+            animation: flick .3s infinite alternate;
+            transition: opacity .25s
+        }
+
+        .cake2 .candle.out .flame {
+            opacity: 0
+        }
+
+        .cake2 .candle.back .flame {
+            animation: flick .3s infinite alternate, pop .4s
+        }
+
+        @keyframes flick {
+            to {
+                transform: scale(1.12) rotate(4deg)
+            }
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(.3)
+            }
+
+            60% {
+                transform: scale(1.5)
+            }
+
+            100% {
+                transform: scale(1)
+            }
+        }
+
+        .tap {
+            font-size: 13px;
+            color: #9c7899;
+            margin-bottom: 10px;
+            min-height: 20px
+        }
+
+        .locked {
+            opacity: .4;
+            pointer-events: none;
+            filter: grayscale(.5)
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navline">
+    </div>
+    <main class="shell">
+        <section class="card"><span class="icon">🕯️</span>
+            <div class="kicker">Close your eyes for a moment</div>
+            <h1>Make a <em>Wish...</em></h1>
+            <p>Think of something that makes your heart happy. Make a wish, believe in it, and blow out the
+                candles.</p>
+
+            <div class="cake2" id="cake">
+                <div class="candle" style="left:76px">
+                    <div class="flame"></div>
+                </div>
+                <div class="candle" style="left:105px">
+                    <div class="flame"></div>
+                </div>
+                <div class="candle" style="left:134px">
+                    <div class="flame"></div>
+                </div>
+                <div class="t u"></div>
+                <div class="t m"></div>
+                <div class="t b"></div>
+                <span class="berry" style="bottom:138px;left:46px">🍓</span>
+                <span class="berry" style="bottom:138px;left:152px">🍓</span>
+                <span class="berry" style="bottom:80px;left:14px">🍓</span>
+                <span class="berry" style="bottom:80px;left:100px">🍓</span>
+                <span class="berry" style="bottom:80px;left:184px">🍓</span>
+                <div class="plate"></div>
+            </div>
+
+            <div class="tap" id="hint">Tap a flame to blow it out 💨</div>
+
+            <div class="note" id="note">May your dreams find their way to you. May every candle bring a little more
+                hope, joy and magic. ✨</div>
+
+            <a class="btn locked" id="next" href="memories.html">🔒 BLOW THE CANDLES FIRST</a><a class="btn secondary"
+                href="letter.html">← BACK</a>
+            <div class="progress"><i></i><i></i><i class="active"></i><i></i><i></i><i></i></div>
+        </section>
+    </main>
+
+    <script>
+        // Blows 1-4: flames come back. Blow 5: candles stay out and the next page unlocks.
+        var GIVE_UP = 5;
+
+        var candles = document.querySelectorAll("#cake .candle");
+        var hint = document.getElementById("hint");
+        var next = document.getElementById("next");
+        var count = 0, done = false, busy = false;
+
+        var msgs = [
+            "Oops, the flames came back! 😳",
+            "Trick candles! 😈",
+            "Nice try 😂",
+            "These candles are stubborn 🔥 One more try..."
+        ];
+
+        // stops the link from working (mouse, touch or keyboard) while locked
+        next.onclick = function (e) { if (next.classList.contains("locked")) e.preventDefault(); };
+
+        function setAll(on, off) {
+            for (var i = 0; i < candles.length; i++) {
+                candles[i].classList.remove(off);
+                candles[i].classList.add(on);
+            }
+        }
+
+        function blow() {
+            if (done || busy) return;
+            busy = true;
+            count++;
+            setAll("out", "back");           // all flames go out together
+            hint.textContent = "Blown out... 👀";
+
+            if (count >= GIVE_UP) {
+                done = true;                 // 5th blow: candles stay out for good
+                hint.textContent = "Candles are out 🎂 Wish granted ✨";
+                next.classList.remove("locked");
+                next.textContent = "SEE OUR MEMORIES →";
+                busy = false;
+                return;
+            }
+
+            setTimeout(function () {
+                setAll("back", "out");       // all flames come back together
+                hint.textContent = msgs[count - 1];
+                busy = false;
+            }, 1200);
+        }
+
+        for (var i = 0; i < candles.length; i++) candles[i].onclick = blow;
+    </script>
+</body>
+
+</html>
